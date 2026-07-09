@@ -1,0 +1,45 @@
+.header {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ececed; /* Легка лінія знизу, як на макеті */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 64px; /* Тимчасові відступи, підгонимо по макету */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #101828; /* Колір Travel */
+}
+
+/* Якщо на макеті Trucks має інший відтінок або жирність */
+.header__logo_dark {
+  color: #101828;
+}
+
+.header__nav {
+  display: flex;
+  gap: 32px; /* Відстань між посиланнями */
+}
+
+.header__link {
+  font-weight: 500;
+  font-size: 16px;
+  color: #101828;
+  transition: color 0.2s ease;
+}
+
+.header__link:hover {
+  color: #e44848; /* Тимчасовий колір для ховеру, уточнимо з Figma */
+}
