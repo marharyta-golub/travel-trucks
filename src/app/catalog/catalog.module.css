@@ -1,0 +1,75 @@
+.catalog {
+  width: 100%;
+  background-color: var(--white);
+  min-height: calc(100vh - 72px);
+  padding: 48px 0;
+}
+
+.catalog__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: flex;
+  gap: 65px;
+}
+
+.catalog__sidebar {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.catalog__content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.catalog__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.catalog__loadMore {
+  background: transparent;
+  color: var(--main);
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  padding: 16px 32px;
+  border: 1px solid var(--gray-light);
+  border-radius: 200px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.catalog__loadMore:hover:not(:disabled) {
+  border-color: var(--green-hover);
+}
+
+.catalog__pageGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Зберігає однаковий відступ 32px між абсолютно всіма картками */
+  width: 100%;
+}
+
+/* Тимчасові стилі для перевірки */
+.temporary_box {
+  padding: 20px;
+  background: var(--inputs);
+  border: 1px dashed var(--gray);
+  border-radius: 10px;
+}
+.temporary_card {
+  padding: 20px;
+  background: var(--inputs);
+  border-radius: 12px;
+}
