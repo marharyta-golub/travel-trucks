@@ -42,3 +42,7 @@
 .header__link:hover {
   color: var(--grey-green);
 }
+
+.header__link_active {
+  color: var(--grey-green);
+}
