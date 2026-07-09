@@ -1,16 +1,21 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Header.module.css';
 
 export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.header__container}>
-        {/* Логотип, який веде на головну */}
         <Link href="/" className={styles.header__logo}>
-          Travel<span className={styles.header__logo_dark}>Trucks</span>
+          <Image
+            src="/logo.svg"
+            alt="TravelTrucks Logo"
+            width={136}
+            height={16}
+            priority
+          />
         </Link>
 
-        {/* Навігація */}
         <nav className={styles.header__nav}>
           <Link href="/" className={styles.header__link}>
             Home
