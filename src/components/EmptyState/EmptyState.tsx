@@ -1,11 +1,17 @@
+'use client';
+
 import Image from 'next/image';
 import styles from './EmptyState.module.css';
 
 interface EmptyStateProps {
   onClearFilters: () => void;
+  onViewAll: () => void; // 🌟 Додаємо новий чіткий пропс для другої кнопки
 }
 
-export default function EmptyState({ onClearFilters }: EmptyStateProps) {
+export default function EmptyState({
+  onClearFilters,
+  onViewAll,
+}: EmptyStateProps) {
   return (
     <div className={styles.emptyState}>
       <div className={styles.emptyState__imageWrapper}>
@@ -26,14 +32,17 @@ export default function EmptyState({ onClearFilters }: EmptyStateProps) {
       </p>
 
       <div className={styles.emptyState__actions}>
+        {/* Перша кнопка: Повністю зносить фільтри */}
         <button
           onClick={onClearFilters}
           className={`${styles.btn} ${styles.btn__clear}`}>
           <Image src="/close.svg" alt="Clear filters" width={24} height={24} />
           <span>Clear filters</span>
         </button>
+
+        {/* Друга кнопка: 🌟 Тепер викликає onViewAll і не чіпає поточний стан форми */}
         <button
-          onClick={onClearFilters}
+          onClick={onViewAll}
           className={`${styles.btn} ${styles.btn__viewAll}`}>
           View all campers
         </button>

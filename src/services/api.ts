@@ -17,11 +17,30 @@ export const fetchCampers = async ({
   perPage = 4,
   ...filters
 }: FetchCampersParams): Promise<CampersApiResponse> => {
+  const formattedFilters: Record<string, string> = {};
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value) {
+      const stringValue = value.toString();
+
+      if (key === 'form') {
+        if (stringValue === 'Panel Van') formattedFilters[key] = 'panel_van';
+        else if (stringValue === 'Semi Integrated')
+          formattedFilters[key] = 'semi_integrated';
+        else formattedFilters[key] = stringValue.toLowerCase();
+      } else if (key === 'engine' || key === 'transmission') {
+        formattedFilters[key] = stringValue.toLowerCase();
+      } else {
+        formattedFilters[key] = stringValue;
+      }
+    }
+  });
+
   const response = await api.get<CampersApiResponse>('/campers', {
     params: {
       page,
       perPage,
-      ...filters,
+      ...formattedFilters,
     },
   });
 
