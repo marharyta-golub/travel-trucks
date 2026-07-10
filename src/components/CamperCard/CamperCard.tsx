@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { FaStar } from 'react-icons/fa6';
 import { Camper } from '@/types/camper';
@@ -89,7 +90,13 @@ export default function CamperCard({ camper }: CamperCardProps) {
             <span>{formatForm(camper.form)}</span>
           </div>
         </div>
-        <button className={styles.card__button}>Show more</button>
+        <Link
+          href={`/catalog/${camper.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.card__button}>
+          Show more
+        </Link>
       </div>
     </article>
   );

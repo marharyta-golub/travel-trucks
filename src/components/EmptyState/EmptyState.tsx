@@ -5,7 +5,7 @@ import styles from './EmptyState.module.css';
 
 interface EmptyStateProps {
   onClearFilters: () => void;
-  onViewAll: () => void; // 🌟 Додаємо новий чіткий пропс для другої кнопки
+  onViewAll: () => void;
 }
 
 export default function EmptyState({
@@ -32,7 +32,6 @@ export default function EmptyState({
       </p>
 
       <div className={styles.emptyState__actions}>
-        {/* Перша кнопка: Повністю зносить фільтри */}
         <button
           onClick={onClearFilters}
           className={`${styles.btn} ${styles.btn__clear}`}>
@@ -40,7 +39,6 @@ export default function EmptyState({
           <span>Clear filters</span>
         </button>
 
-        {/* Друга кнопка: 🌟 Тепер викликає onViewAll і не чіпає поточний стан форми */}
         <button
           onClick={onViewAll}
           className={`${styles.btn} ${styles.btn__viewAll}`}>

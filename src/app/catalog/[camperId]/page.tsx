@@ -1,18 +1,17 @@
+import CamperDetailsContent from '@/components/CamperDetailsContent/CamperDetailsContent';
+
 interface CamperDetailsProps {
   params: Promise<{
     camperId: string;
   }>;
 }
 
+// 🌟 Серверний компонент безпечно приймає асинхронні params
 export default async function CamperDetailsPage({
   params,
 }: CamperDetailsProps) {
   const { camperId } = await params;
 
-  return (
-    <main style={{ padding: '40px' }}>
-      <h1>Деталі кемпера</h1>
-      <p>ID обраного кемпера: {camperId}</p>
-    </main>
-  );
+  // і передає чистий string вниз у клієнтський компонент
+  return <CamperDetailsContent camperId={camperId} />;
 }

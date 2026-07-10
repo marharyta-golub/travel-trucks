@@ -1,0 +1,207 @@
+.detailsPage {
+  width: 100%;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 64px;
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: 638px 650px;
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 88px;
+}
+
+.leftColumn {
+  width: 638px;
+  max-width: 638px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rightColumn {
+  width: 650px;
+  max-width: 650px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mainSliderWrapper {
+  width: 100%;
+  height: 505px;
+  border-radius: 17px;
+  overflow: hidden;
+  margin-bottom: 27px;
+  position: relative;
+  display: block;
+  cursor: grab;
+}
+.mainSliderWrapper:active {
+  cursor: grabbing;
+}
+
+.mainSwiper {
+  width: 100%;
+  height: 100%;
+}
+
+.mainSwiper :global(.swiper-wrapper) {
+  max-width: 100%;
+}
+
+.mainSwiper :global(.swiper-slide) {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+}
+
+.mainImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.galleryMainImage {
+  object-fit: cover;
+  display: block;
+}
+
+.thumbsSliderWrapper {
+  width: 100%;
+  height: 144px;
+  margin-bottom: 92px;
+}
+
+.thumbsSwiper {
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+}
+
+.thumbsSwiper :global(.swiper-wrapper) {
+  max-width: 100%;
+}
+
+.thumbsSwiper :global(.swiper-slide) {
+  height: 100% !important;
+  position: relative;
+}
+
+.thumbImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  box-sizing: border-box;
+  transition: border-color 250ms ease;
+}
+
+.galleryThumbImage {
+  object-fit: cover;
+  display: block;
+}
+
+.thumbsSwiper :global(.swiper-slide-thumb-active) .thumbImageContainer {
+  border-color: var(--grey-green);
+}
+
+.infoCard {
+  background-color: var(--inputs);
+  border-radius: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.title {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  color: var(--main);
+  margin: 0 0 8px 0;
+}
+
+.metaRow {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  margin-bottom: 16px;
+}
+
+.ratingInfo,
+.locationInfo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.price {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  color: var(--main);
+  margin: 0 0 24px 0;
+}
+
+.description {
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--text);
+}
+
+.starIconActive {
+  color: var(--rating);
+}
+
+.thumbsSliderWrapper {
+  width: 100%;
+  height: 144px;
+  margin-bottom: 0px;
+}
+
+.reviewsAndFormContainer {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 1312px;
+  box-sizing: border-box;
+}
+
+.reviewsBlock {
+  width: 638px;
+  min-width: 638px;
+  flex-shrink: 0;
+}
+
+.bookingBlock {
+  width: 650px;
+  min-width: 650px;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.reviewsSectionTitle {
+  font-family: var(--font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 120%;
+  color: var(--main);
+  margin: 0 0 24px 0;
+}

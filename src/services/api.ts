@@ -7,6 +7,47 @@ const api = axios.create({
   baseURL: BASE_URL,
 });
 
+export interface GalleryItem {
+  id: string;
+  camperId: string;
+  thumb: string;
+  original: string;
+  order: number;
+}
+
+export interface CamperDetails {
+  id: string;
+  name: string;
+  price: number;
+  rating: number;
+  totalReviews: number;
+  location: string;
+  description: string;
+  form: 'alcove' | 'panel_van' | 'integrated' | 'semi_integrated';
+  length: string;
+  width: string;
+  height: string;
+  tank: string;
+  consumption: string;
+  transmission: 'automatic' | 'manual';
+  engine: 'diesel' | 'petrol' | 'hybrid' | 'electric';
+  AC: boolean;
+  kitchen: boolean;
+  radio: boolean;
+  TV: boolean;
+  amenities: string;
+  gallery: GalleryItem[];
+}
+
+export interface ReviewItem {
+  id: string;
+  camperId: string;
+  reviewer_name: string;
+  reviewer_rating: number;
+  comment: string;
+  createdAt: string;
+}
+
 interface FetchCampersParams extends CamperQueryFilters {
   page: number;
   perPage?: number;
@@ -44,5 +85,19 @@ export const fetchCampers = async ({
     },
   });
 
+  return response.data;
+};
+
+export const fetchCamperById = async (
+  camperId: string,
+): Promise<CamperDetails> => {
+  const response = await api.get<CamperDetails>(`/campers/${camperId}`);
+  return response.data;
+};
+
+export const fetchCamperReviews = async (
+  camperId: string,
+): Promise<ReviewItem[]> => {
+  const response = await api.get<ReviewItem[]>(`/campers/${camperId}/reviews`);
   return response.data;
 };

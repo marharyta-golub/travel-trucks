@@ -19,7 +19,6 @@ export default function FiltersSidebar({
 }: FiltersSidebarProps) {
   const searchParams = useSearchParams();
 
-  // Отримуємо поточні значення з URL ТІЛЬКИ для того, щоб підставити початковий стан при завантаженні сторінки
   const currentOpacity = searchParams.get('location') ?? '';
   const currentForm = searchParams.get('form') ?? '';
   const currentEngine = searchParams.get('engine') ?? '';
@@ -39,12 +38,7 @@ export default function FiltersSidebar({
 
   return (
     <aside className={styles.sidebar}>
-      <form
-        className={styles.form}
-        onSubmit={handleSubmit}
-        // key змушує всю форму повністю переініціалізуватися, коли ми тиснемо Clear filters
-      >
-        {/* 1. Блок локації */}
+      <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.locationGroup}>
           <label htmlFor="location" className={styles.label}>
             Location
@@ -70,7 +64,6 @@ export default function FiltersSidebar({
 
         <h3 className={styles.mainFiltersTitle}>Filters</h3>
 
-        {/* 2. Категорія: Camper form */}
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Camper form</legend>
           <div className={styles.optionsList}>
@@ -81,8 +74,8 @@ export default function FiltersSidebar({
                   <input
                     type="radio"
                     name="form"
-                    value={targetValue} // Відправляємо відформатоване значення
-                    defaultChecked={currentForm === targetValue} // Використовуємо defaultChecked для початкового стану
+                    value={targetValue}
+                    defaultChecked={currentForm === targetValue}
                     className={styles.radioInput}
                   />
                   <span className={styles.customRadio}></span>
@@ -93,7 +86,6 @@ export default function FiltersSidebar({
           </div>
         </fieldset>
 
-        {/* 3. Категорія: Engine */}
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Engine</legend>
           <div className={styles.optionsList}>
@@ -116,7 +108,6 @@ export default function FiltersSidebar({
           </div>
         </fieldset>
 
-        {/* 4. Категорія: Transmission */}
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Transmission</legend>
           <div className={styles.optionsList}>
@@ -139,7 +130,6 @@ export default function FiltersSidebar({
           </div>
         </fieldset>
 
-        {/* 5. Кнопки дій внизу форми */}
         <div className={styles.actions}>
           <button type="submit" className={styles.btnSearch}>
             Search
@@ -148,11 +138,9 @@ export default function FiltersSidebar({
             type="button"
             className={styles.btnClear}
             onClick={e => {
-              // 1. Знаходимо батьківську форму елемента і повністю її скидаємо візуально
               const form = e.currentTarget.form;
               if (form) form.reset();
 
-              // 2. Викликаємо наш оригінальний метод, який чистить URL-рядок
               onResetFilters();
             }}>
             <Image
