@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { FaStar } from 'react-icons/fa6';
@@ -10,14 +12,14 @@ interface CamperCardProps {
 
 export default function CamperCard({ camper }: CamperCardProps) {
   const formatForm = (form: string) => {
-    if (form === 'panelVan') return 'Panel Van';
-    if (form === 'semiIntegrated') return 'Semi Integrated';
+    if (!form) return '';
+    if (form === 'panel_van') return 'Panel Van';
+    if (form === 'semi_integrated') return 'Semi Integrated';
     return form.charAt(0).toUpperCase() + form.slice(1);
   };
 
   return (
     <article className={styles.card}>
-      {/* Ліва сторона: Зображення */}
       <div className={styles.card__imageWrapper}>
         <Image
           src={camper.coverImage}
@@ -29,12 +31,10 @@ export default function CamperCard({ camper }: CamperCardProps) {
         />
       </div>
 
-      {/* Права сторона: Контент */}
       <div className={styles.card__content}>
         <div className={styles.card__mainInfo}>
           <div className={styles.card__titleRow}>
             <h2 className={styles.card__name}>{camper.name}</h2>
-            {/* Виводимо ціну як ціле число, просто округливши її до найближчого цілого */}
             <span className={styles.card__price}>
               €{Math.round(camper.price)}
             </span>
@@ -42,54 +42,69 @@ export default function CamperCard({ camper }: CamperCardProps) {
 
           <div className={styles.card__metaRow}>
             <div className={styles.card__rating}>
-              <FaStar className={styles.card__starIcon} />
+              <FaStar className={styles.card__starIcon} aria-hidden="true" />
               <span>
                 {camper.rating} ({camper.totalReviews} Reviews)
               </span>
             </div>
             <div className={styles.card__location}>
-              <Image src="/map.svg" alt="Map pin icon" width={16} height={16} />
-              <span>{camper.location}</span>
+              <Image
+                src="/map.svg"
+                alt=""
+                width={16}
+                height={16}
+                aria-hidden="true"
+              />
+              <span>
+                {camper.location
+                  ? camper.location.split(', ').reverse().join(', ')
+                  : 'Unknown Location'}
+              </span>
             </div>
           </div>
         </div>
 
         <p className={styles.card__description}>{camper.description}</p>
-
-        <div className={styles.card__badges}>
-          {/* 1. Паливо */}
-          <div className={styles.badge}>
-            <Image src="/fuel.svg" alt="Fuel icon" width={20} height={20} />
+        <ul className={styles.card__badges}>
+          <li className={styles.badge}>
+            <Image
+              src="/fuel.svg"
+              alt=""
+              width={20}
+              height={20}
+              aria-hidden="true"
+            />
             <span>
               {camper.engine.charAt(0).toUpperCase() + camper.engine.slice(1)}
             </span>
-          </div>
+          </li>
 
-          {/* 2. Трансмісія */}
-          <div className={styles.badge}>
+          <li className={styles.badge}>
             <Image
               src="/transmission.svg"
-              alt="Transmission icon"
+              alt=""
               width={20}
               height={20}
+              aria-hidden="true"
             />
             <span>
               {camper.transmission.charAt(0).toUpperCase() +
                 camper.transmission.slice(1)}
             </span>
-          </div>
+          </li>
 
-          {/* 3. Тип кузова */}
-          <div className={styles.badge}>
+          <li className={styles.badge}>
             <Image
               src="/van.svg"
-              alt="Vehicle type icon"
+              alt=""
               width={20}
               height={20}
+              aria-hidden="true"
             />
             <span>{formatForm(camper.form)}</span>
-          </div>
-        </div>
+          </li>
+        </ul>
+
         <Link
           href={`/catalog/${camper.id}`}
           target="_blank"

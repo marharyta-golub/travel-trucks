@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Thumbs, Navigation } from 'swiper/modules';
+import { Thumbs } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import {
   fetchCamperById,
@@ -15,9 +15,9 @@ import {
 import Image from 'next/image';
 import { FaStar } from 'react-icons/fa6';
 
-// Імпортуємо твої нові субкомпоненти
 import BookingForm from './BookingForm/BookingForm';
 import VehicleDetails from './VehicleDetails/VehicleDetails';
+import Loader from '@/components/Loader/Loader';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -51,12 +51,7 @@ export default function CamperDetailsContent({
   );
 
   if (isCamperLoading || isReviewsLoading) {
-    return (
-      <div className={styles.loaderContainer}>
-        <div className={styles.spinner} />
-        <p>Loading camper details...</p>
-      </div>
-    );
+    return <Loader />;
   }
 
   if (isError || !camper) {
@@ -71,11 +66,10 @@ export default function CamperDetailsContent({
     <div className={styles.detailsPage}>
       <main className={styles.container}>
         <div className={styles.gridContainer}>
-          {/* ================= ЛІВА КОЛОНКА (ГАЛЕРЕЯ) ================= */}
           <div className={styles.leftColumn}>
             <div className={styles.mainSliderWrapper}>
               <Swiper
-                loop={camper.gallery && camper.gallery.length > 1}
+                loop={false}
                 spaceBetween={10}
                 thumbs={{
                   swiper:
@@ -91,9 +85,11 @@ export default function CamperDetailsContent({
                       <Image
                         src={img.original}
                         alt={camper.name}
-                        fill
+                        width={638}
+                        height={505}
                         className={styles.galleryMainImage}
                         priority={idx === 0}
+                        loading="eager"
                       />
                     </div>
                   </SwiperSlide>
@@ -104,7 +100,7 @@ export default function CamperDetailsContent({
             <div className={styles.thumbsSliderWrapper}>
               <Swiper
                 onSwiper={setThumbsSwiper}
-                spaceBetween={12}
+                spaceBetween={32}
                 slidesPerView={4}
                 freeMode={true}
                 watchSlidesProgress={true}
@@ -116,8 +112,10 @@ export default function CamperDetailsContent({
                       <Image
                         src={img.thumb}
                         alt="Thumbnail"
-                        fill
+                        width={135}
+                        height={144}
                         className={styles.galleryThumbImage}
+                        loading="eager"
                       />
                     </div>
                   </SwiperSlide>
@@ -126,9 +124,7 @@ export default function CamperDetailsContent({
             </div>
           </div>
 
-          {/* ================= ПРАВА КОЛОНКА (ОПИС + ДЕТАЛІ) ================= */}
           <div className={styles.rightColumn}>
-            {/* 🌟 НОВА СІРА КАРТКА ДЛЯ ОСНОВНОЇ ІНФОРМАЦІЇ */}
             <div className={styles.infoCard}>
               <h1 className={styles.title}>{camper.name}</h1>
               <div className={styles.metaRow}>
@@ -140,14 +136,17 @@ export default function CamperDetailsContent({
                 </div>
                 <div className={styles.locationInfo}>
                   <Image src="/map.svg" alt="Location" width={16} height={16} />
-                  <span>{camper.location}</span>
+                  <span>
+                    {camper.location
+                      ? camper.location.split(', ').reverse().join(', ')
+                      : 'Unknown Location'}
+                  </span>
                 </div>
               </div>
               <p className={styles.price}>€{Math.round(camper.price)}</p>
               <p className={styles.description}>{camper.description}</p>
             </div>
 
-            {/* Характеристики автомобіля (вони вже мають свою сіру плашку всередині VehicleDetails) */}
             <VehicleDetails
               transmission={camper.transmission}
               engine={camper.engine}
@@ -164,16 +163,11 @@ export default function CamperDetailsContent({
             />
           </div>
         </div>
-
-        {/* ================= 🌟 НИЖНЯ НЕЗАЛЕЖНА СЕКЦІЯ (ВІДГУКИ ТА ФОРМА ПОРУЧ) ================= */}
         <div className={styles.reviewsAndFormContainer}>
-          {/* Блок Reviews */}
           <div className={styles.reviewsBlock}>
             <h3 className={styles.reviewsSectionTitle}>Reviews</h3>
             <ReviewsList reviews={reviews || []} />
           </div>
-
-          {/* Блок форми */}
           <div className={styles.bookingBlock}>
             <BookingForm camperId={camper.id} />
           </div>

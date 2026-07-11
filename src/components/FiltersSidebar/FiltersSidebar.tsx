@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
 import styles from './FiltersSidebar.module.css';
 
 const CAMPER_FORMS = ['Alcove', 'Panel Van', 'Integrated', 'Semi Integrated'];
@@ -17,13 +16,6 @@ export default function FiltersSidebar({
   onApplyFilters,
   onResetFilters,
 }: FiltersSidebarProps) {
-  const searchParams = useSearchParams();
-
-  const currentOpacity = searchParams.get('location') ?? '';
-  const currentForm = searchParams.get('form') ?? '';
-  const currentEngine = searchParams.get('engine') ?? '';
-  const currentTransmission = searchParams.get('transmission') ?? '';
-
   const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -44,20 +36,20 @@ export default function FiltersSidebar({
             Location
           </label>
           <div className={styles.inputWrapper}>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              placeholder="City"
+              defaultValue=""
+              className={styles.input}
+            />
             <Image
               src="/map.svg"
               alt="Map icon"
               width={20}
               height={20}
               className={styles.inputIcon}
-            />
-            <input
-              id="location"
-              name="location"
-              type="text"
-              placeholder="City"
-              defaultValue={currentOpacity}
-              className={styles.input}
             />
           </div>
         </div>
@@ -66,68 +58,71 @@ export default function FiltersSidebar({
 
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Camper form</legend>
-          <div className={styles.optionsList}>
+          <ul className={styles.optionsList}>
             {CAMPER_FORMS.map(form => {
               const targetValue = formatFormValue(form);
               return (
-                <label key={form} className={styles.radioLabel}>
-                  <input
-                    type="radio"
-                    name="form"
-                    value={targetValue}
-                    defaultChecked={currentForm === targetValue}
-                    className={styles.radioInput}
-                  />
-                  <span className={styles.customRadio}></span>
-                  <span className={styles.optionText}>{form}</span>
-                </label>
+                <li key={form} className={styles.optionItem}>
+                  <label className={styles.radioLabel}>
+                    <input
+                      type="radio"
+                      name="form"
+                      value={targetValue}
+                      className={styles.radioInput}
+                    />
+                    <span className={styles.customRadio}></span>
+                    <span className={styles.optionText}>{form}</span>
+                  </label>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </fieldset>
 
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Engine</legend>
-          <div className={styles.optionsList}>
+          <ul className={styles.optionsList}>
             {ENGINES.map(engine => {
               const targetValue = engine.toLowerCase();
               return (
-                <label key={engine} className={styles.radioLabel}>
-                  <input
-                    type="radio"
-                    name="engine"
-                    value={targetValue}
-                    defaultChecked={currentEngine === targetValue}
-                    className={styles.radioInput}
-                  />
-                  <span className={styles.customRadio}></span>
-                  <span className={styles.optionText}>{engine}</span>
-                </label>
+                <li key={engine} className={styles.optionItem}>
+                  <label className={styles.radioLabel}>
+                    <input
+                      type="radio"
+                      name="engine"
+                      value={targetValue}
+                      className={styles.radioInput}
+                    />
+                    <span className={styles.customRadio}></span>
+                    <span className={styles.optionText}>{engine}</span>
+                  </label>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </fieldset>
 
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Transmission</legend>
-          <div className={styles.optionsList}>
+          <ul className={styles.optionsList}>
             {TRANSMISSIONS.map(trans => {
               const targetValue = trans.toLowerCase();
               return (
-                <label key={trans} className={styles.radioLabel}>
-                  <input
-                    type="radio"
-                    name="transmission"
-                    value={targetValue}
-                    defaultChecked={currentTransmission === targetValue}
-                    className={styles.radioInput}
-                  />
-                  <span className={styles.customRadio}></span>
-                  <span className={styles.optionText}>{trans}</span>
-                </label>
+                <li key={trans} className={styles.optionItem}>
+                  <label className={styles.radioLabel}>
+                    <input
+                      type="radio"
+                      name="transmission"
+                      value={targetValue}
+                      className={styles.radioInput}
+                    />
+                    <span className={styles.customRadio}></span>
+                    <span className={styles.optionText}>{trans}</span>
+                  </label>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </fieldset>
 
         <div className={styles.actions}>
@@ -140,7 +135,6 @@ export default function FiltersSidebar({
             onClick={e => {
               const form = e.currentTarget.form;
               if (form) form.reset();
-
               onResetFilters();
             }}>
             <Image

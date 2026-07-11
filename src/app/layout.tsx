@@ -5,8 +5,8 @@ import './globals.css';
 import { Toaster } from 'react-hot-toast';
 
 export const metadata: Metadata = {
-  title: 'TravelTrucks - Кемпери вашої мрії',
-  description: 'Оренда комфортабельних кемперів для ваших подорожей',
+  title: 'TravelTrucks - Campers of your dreams',
+  description: 'Rent comfortable campervans for your perfect road trips',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uk">
+    <html lang="en">
       <body>
         <Providers>
           <Header />

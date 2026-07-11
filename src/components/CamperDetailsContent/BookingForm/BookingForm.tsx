@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { FiAlertCircle } from 'react-icons/fi';
-import toast from 'react-hot-toast'; // Твоя бібліотека для нотифікацій
+import toast from 'react-hot-toast';
 import styles from './BookingForm.module.css';
 
 interface FormFields {
@@ -15,7 +15,6 @@ interface FormErrors {
   email?: string;
 }
 
-// 🌟 Приймаємо id кемпера через props, щоб підставити в URL запиту
 interface BookingFormProps {
   camperId: string;
 }
@@ -25,14 +24,16 @@ export default function BookingForm({ camperId }: BookingFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // 🌟 Робимо функцію асинхронною (async)
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     const newErrors: FormErrors = {};
 
-    if (!formData.name.trim()) {
+    const nameRegex = /^[a-zA-Zа-яА-ЯіІїЇєЄґҐьЬъЪыЫ\s]+$/;
+
+    if (!formData.name.trim() || !nameRegex.test(formData.name)) {
       newErrors.name = 'Please enter your name.';
     }
+
     if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Please enter your email.';
     }
@@ -43,10 +44,9 @@ export default function BookingForm({ camperId }: BookingFormProps) {
     }
 
     setErrors({});
-    setIsLoading(true); // Вмикаємо стан завантаження (кнопка блокується)
+    setIsLoading(true);
 
     try {
-      // 🌟 РЕАЛЬНИЙ ЗАПИТ НА БЕКЕНД ЗГІДНО ЗІ SWAGGER
       const response = await fetch(
         `https://campers-api.goit.study/campers/${camperId}/booking-requests`,
         {
@@ -62,29 +62,26 @@ export default function BookingForm({ camperId }: BookingFormProps) {
         throw new Error('Server error during booking');
       }
 
-      // 🌟 Нотифікація про успішне бронювання
       toast.success('Booking successful! We are waiting for you.', {
         duration: 4000,
         style: {
-          background: '#829b91', // Твій фірмовий колір var(--grey-green)
+          background: '#829b91',
           color: '#ffffff',
           fontFamily: 'var(--font-family)',
         },
       });
 
-      // Очищаємо форму після успіху
       setFormData({ name: '', email: '' });
     } catch (error) {
       console.error('Booking error:', error);
 
-      // Нотифікація про помилку
       toast.error('Something went wrong. Please try again.', {
         style: {
           fontFamily: 'var(--font-family)',
         },
       });
     } finally {
-      setIsLoading(false); // Вимикаємо лоадер
+      setIsLoading(false);
     }
   };
 
@@ -96,7 +93,6 @@ export default function BookingForm({ camperId }: BookingFormProps) {
       </p>
 
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        {/* INPUT: NAME */}
         <div className={styles.inputWrapper}>
           <div className={styles.inputContainer}>
             <input
@@ -104,11 +100,15 @@ export default function BookingForm({ camperId }: BookingFormProps) {
               id="booking-name"
               className={`${styles.input} ${errors.name ? styles.input_error : ''}`}
               value={formData.name}
-              onChange={e => setFormData({ ...formData, name: e.target.value })}
+              onChange={e => {
+                setFormData({ ...formData, name: e.target.value });
+                if (errors.name) setErrors({ ...errors, name: undefined });
+              }}
               placeholder={errors.name ? '' : 'Name*'}
-              disabled={isLoading} // Блокуємо інпут під час відправки
+              disabled={isLoading}
               required
             />
+
             {errors.name && (
               <label htmlFor="booking-name" className={styles.label_error}>
                 Name*
@@ -119,7 +119,6 @@ export default function BookingForm({ camperId }: BookingFormProps) {
           {errors.name && <p className={styles.errorMessage}>{errors.name}</p>}
         </div>
 
-        {/* INPUT: EMAIL */}
         <div className={styles.inputWrapper}>
           <div className={styles.inputContainer}>
             <input
@@ -127,11 +126,12 @@ export default function BookingForm({ camperId }: BookingFormProps) {
               id="booking-email"
               className={`${styles.input} ${errors.email ? styles.input_error : ''}`}
               value={formData.email}
-              onChange={e =>
-                setFormData({ ...formData, email: e.target.value })
-              }
+              onChange={e => {
+                setFormData({ ...formData, email: e.target.value });
+                if (errors.email) setErrors({ ...errors, email: undefined });
+              }}
               placeholder={errors.email ? '' : 'Email*'}
-              disabled={isLoading} // Блокуємо інпут під час відправки
+              disabled={isLoading}
               required
             />
             {errors.email && (
@@ -146,7 +146,6 @@ export default function BookingForm({ camperId }: BookingFormProps) {
           )}
         </div>
 
-        {/* КНОПКА З ДИНАМІЧНИМ ТЕКСТОМ ТА БЛОКУВАННЯМ */}
         <button type="submit" className={styles.btnSubmit} disabled={isLoading}>
           {isLoading ? 'Sending...' : 'Send'}
         </button>

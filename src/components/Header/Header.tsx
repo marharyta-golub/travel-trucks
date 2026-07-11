@@ -17,7 +17,6 @@ export default function Header() {
             alt="TravelTrucks Logo"
             width={136}
             height={16}
-            priority
           />
         </Link>
 

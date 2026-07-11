@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 import { useCampers } from '@/hooks/useCampers';
 import { CamperQueryFilters } from '@/types/camper';
 import CamperCard from '@/components/CamperCard/CamperCard';
@@ -10,21 +10,8 @@ import EmptyState from '@/components/EmptyState/EmptyState';
 import FiltersSidebar from '@/components/FiltersSidebar/FiltersSidebar';
 
 export default function CatalogPage() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const filters: CamperQueryFilters = {};
-
-  const location = searchParams.get('location');
-  const form = searchParams.get('form');
-  const engine = searchParams.get('engine');
-  const transmission = searchParams.get('transmission');
-
-  if (location) filters.location = location;
-  if (form) filters.form = form;
-  if (engine) filters.engine = engine;
-  if (transmission) filters.transmission = transmission;
+  const [filters, setFilters] = useState<CamperQueryFilters>({});
+  const [resetKey, setResetKey] = useState(0);
 
   const {
     data,
@@ -32,53 +19,56 @@ export default function CatalogPage() {
     hasNextPage,
     isFetchingNextPage,
     isLoading,
+    isFetching,
     isError,
   } = useCampers(filters);
 
   const handleApplyFilters = (formData: FormData) => {
-    const params = new URLSearchParams();
+    const newFilters: CamperQueryFilters = {};
 
     formData.forEach((value, key) => {
       const trimmedValue = value.toString().trim();
       if (trimmedValue) {
-        let formattedValue = trimmedValue;
-
-        if (key === 'form') {
-          if (trimmedValue === 'Panel Van') formattedValue = 'panel_van';
-          else if (trimmedValue === 'Semi Integrated')
-            formattedValue = 'semi_integrated';
-          else formattedValue = trimmedValue.toLowerCase();
-        }
-
-        if (key === 'engine' || key === 'transmission') {
-          formattedValue = trimmedValue.toLowerCase();
-        }
-
-        params.set(key, formattedValue);
+        if (key === 'location') newFilters.location = trimmedValue;
+        if (key === 'form') newFilters.form = trimmedValue;
+        if (key === 'engine') newFilters.engine = trimmedValue;
+        if (key === 'transmission') newFilters.transmission = trimmedValue;
       }
     });
 
-    router.push(
-      params.toString() ? `${pathname}?${params.toString()}` : pathname,
-      { scroll: false },
-    );
+    setFilters(newFilters);
   };
 
   const handleResetFilters = () => {
-    router.push(pathname, { scroll: false });
+    setFilters({});
+    setResetKey(prev => prev + 1);
+  };
+
+  const handleViewAll = () => {
+    setFilters({});
   };
 
   const totalCampersCount =
     data?.pages.reduce((acc, page) => acc + page.campers.length, 0) || 0;
-  const isCatalogEmpty = !isLoading && !isError && totalCampersCount === 0;
+
+  const isCatalogEmpty =
+    !isLoading && !isFetching && !isError && totalCampersCount === 0;
+
+  const showLoader = isLoading || (isFetching && !isFetchingNextPage);
 
   return (
     <main className={styles.catalog}>
-      {isLoading && <Loader />}
+      <title>Our Campervan Fleet | TravelTrucks</title>
+      <meta
+        name="description"
+        content="Explore our wide selection of fully-equipped campervans and trucks for rent. Find the perfect vehicle for your next adventure."
+      />
+      {showLoader && <Loader />}
 
       <div className={styles.catalog__container}>
         <aside className={styles.catalog__sidebar}>
           <FiltersSidebar
+            key={resetKey}
             onApplyFilters={handleApplyFilters}
             onResetFilters={handleResetFilters}
           />
@@ -89,27 +79,25 @@ export default function CatalogPage() {
 
           {isCatalogEmpty ? (
             <EmptyState
-              onClearFilters={() => {
-                window.location.href = pathname;
-              }}
-              onViewAll={() => {
-                router.push(pathname, { scroll: false });
-              }}
+              onClearFilters={handleResetFilters}
+              onViewAll={handleViewAll}
             />
           ) : (
             <>
               <div className={styles.catalog__list}>
-                {!isLoading &&
+                {!showLoader &&
                   data?.pages.map((page, pageIdx) => (
-                    <div key={pageIdx} className={styles.catalog__pageGroup}>
+                    <ul key={pageIdx} className={styles.catalog__pageGroup}>
                       {page.campers.map(camper => (
-                        <CamperCard key={camper.id} camper={camper} />
+                        <li key={camper.id} className={styles.catalog__item}>
+                          <CamperCard camper={camper} />
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   ))}
               </div>
 
-              {hasNextPage && (
+              {hasNextPage && !showLoader && (
                 <button
                   onClick={() => fetchNextPage()}
                   disabled={isFetchingNextPage}

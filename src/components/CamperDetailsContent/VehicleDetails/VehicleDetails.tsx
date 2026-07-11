@@ -71,40 +71,40 @@ export default function VehicleDetails({
     <div className={styles.vehicleDetailsCard}>
       <h3 className={styles.vehicleDetailsTitle}>Vehicle details</h3>
 
-      <div className={styles.badgesGrid}>
+      <ul className={styles.badgesGrid}>
         {badges.map((badge, index) => (
-          <span key={index} className={styles.badgeItem}>
+          <li key={index} className={styles.badgeItem}>
             {badge.label}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className={styles.detailsSpecsList}>
-        <div className={styles.specItem}>
+      <ul className={styles.detailsSpecsList}>
+        <li className={styles.specItem}>
           <span>Form</span>
           <span className={styles.capitalize}>{form.replace('_', ' ')}</span>
-        </div>
-        <div className={styles.specItem}>
+        </li>
+        <li className={styles.specItem}>
           <span>Length</span>
           <span>{formatDimension(length)}</span>
-        </div>
-        <div className={styles.specItem}>
+        </li>
+        <li className={styles.specItem}>
           <span>Width</span>
           <span>{formatDimension(width, 2)}</span>
-        </div>
-        <div className={styles.specItem}>
+        </li>
+        <li className={styles.specItem}>
           <span>Height</span>
           <span>{formatDimension(height, 2)}</span>
-        </div>
-        <div className={styles.specItem}>
+        </li>
+        <li className={styles.specItem}>
           <span>Tank</span>
           <span>{formatTank(tank)}</span>
-        </div>
-        <div className={styles.specItem}>
+        </li>
+        <li className={styles.specItem}>
           <span>Consumption</span>
           <span>{formatConsumption(consumption)}</span>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   );
 }

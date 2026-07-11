@@ -1,5 +1,7 @@
 .hero {
   width: 100%;
+  max-width: 1788px;
+  margin: 0 auto;
   height: 768px;
   min-height: calc(100vh - 80px);
   background-image:

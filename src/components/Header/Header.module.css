@@ -2,24 +2,29 @@
   width: 100%;
   background-color: var(--white);
   border-bottom: 1px solid var(--badges);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 100;
 }
 
 .header__container {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px 64px;
+  padding: 0 64px;
   display: flex;
   align-items: center;
   position: relative;
-  min-height: 72px;
+  height: 72px;
 }
 
 .header__logo {
   display: flex;
   align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  margin-left: -20px;
+  transition: opacity 0.2s ease;
 }
 
 .header__nav {

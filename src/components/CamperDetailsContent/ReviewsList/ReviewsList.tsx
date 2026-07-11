@@ -8,35 +8,37 @@ interface ReviewsListProps {
 
 export default function ReviewsList({ reviews }: ReviewsListProps) {
   return (
-    <div className={styles.reviewsContainer}>
+    <ul className={styles.reviewsContainer}>
       {reviews.map(review => (
-        <div key={review.id} className={styles.reviewCard}>
-          {/* Шапка відгуку: аватарка + ім'я + зірки */}
-          <div className={styles.reviewHeader}>
-            <div className={styles.avatar}>
-              {review.reviewer_name.charAt(0).toUpperCase()}
-            </div>
-            <div className={styles.reviewerInfo}>
-              <h4 className={styles.reviewerName}>{review.reviewer_name}</h4>
-              <div className={styles.reviewerStars}>
-                {Array.from({ length: 5 }, (_, index) => (
-                  <FaStar
-                    key={index}
-                    className={
-                      index < review.reviewer_rating
-                        ? styles.starIconActive
-                        : styles.starIconEmpty
-                    }
-                  />
-                ))}
+        <li key={review.id}>
+          <article className={styles.reviewCard}>
+            <div className={styles.reviewHeader}>
+              <div className={styles.avatar} aria-hidden="true">
+                {review.reviewer_name.charAt(0).toUpperCase()}
+              </div>
+              <div className={styles.reviewerInfo}>
+                <h4 className={styles.reviewerName}>{review.reviewer_name}</h4>
+                <div
+                  className={styles.reviewerStars}
+                  aria-label={`Rating: ${review.reviewer_rating} out of 5 stars`}>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <FaStar
+                      key={index}
+                      aria-hidden="true"
+                      className={
+                        index < review.reviewer_rating
+                          ? styles.starIconActive
+                          : styles.starIconEmpty
+                      }
+                    />
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Текст відгуку */}
-          <p className={styles.reviewComment}>{review.comment}</p>
-        </div>
+            <p className={styles.reviewComment}>{review.comment}</p>
+          </article>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
