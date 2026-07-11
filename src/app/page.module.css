@@ -1,58 +1,63 @@
 .hero {
   width: 100%;
   max-width: 1788px;
-  margin: 0 auto;
-  height: 768px;
-  min-height: calc(100vh - 80px);
+  margin: -72px auto 0 auto; /* Підтягуємо під хедер */
+  height: 761px; /* Фіксована висота з макета колеги */
+  padding: 267px 0 0 64px; /* Точний відступ до тексту з макета */
+
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('/hero-bg.jpg');
-
+  background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: cover;
-  display: flex;
-  align-items: center;
-}
-
-.hero__container {
-  width: 100%;
-  padding: 0 64px;
 }
 
 .hero__content {
+  width: 100%;
   max-width: 571px;
 }
 
 .hero__title {
+  font-family: var(--font-family);
   font-weight: 600;
   font-size: 48px;
-  line-height: 67%;
+  line-height: 0.66667; /* Як у колеги */
   color: var(--inputs);
   margin-bottom: 16px;
+  white-space: nowrap;
 }
 
 .hero__subtitle {
+  font-family: var(--font-family);
   font-weight: 600;
   font-size: 24px;
-  line-height: 133%;
+  line-height: 1.33333; /* Як у колеги */
   color: var(--inputs);
   margin-bottom: 40px;
 }
 
 .hero__button {
-  padding: 16px 60px;
-  display: inline-block;
-  background-color: var(--grey-green);
-  color: var(--white);
+  background: var(--grey-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 200px;
+  width: 173px; /* Точна ширина кнопки колеги */
+  height: 56px; /* Точна висота кнопки колеги */
+
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: 16px;
-  line-height: 150%;
+  line-height: 1.5;
   letter-spacing: -0.01em;
-  border-radius: 200px;
-  transition: background-color 0.2s ease;
-  text-align: center;
+  color: var(--white);
+
+  /* Плавний транзішн як у колеги */
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hero__button:hover {
+.hero__button:hover,
+.hero__button:focus-visible {
   background-color: var(--green-hover);
 }
