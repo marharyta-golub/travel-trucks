@@ -1,12 +1,13 @@
 .hero {
   width: 100%;
   max-width: 1788px;
-  margin: -72px auto 0 auto; /* Підтягуємо під хедер */
-  height: 761px; /* Фіксована висота з макета колеги */
-  padding: 267px 0 0 64px; /* Точний відступ до тексту з макета */
+  margin: -72px auto 0 auto;
+  height: 761px;
+  padding: 267px 0 0 64px;
 
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('/hero-bg.jpg');
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('/hero-bg.webp');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -21,7 +22,7 @@
   font-family: var(--font-family);
   font-weight: 600;
   font-size: 48px;
-  line-height: 0.66667; /* Як у колеги */
+  line-height: 0.66667;
   color: var(--inputs);
   margin-bottom: 16px;
   white-space: nowrap;
@@ -31,7 +32,7 @@
   font-family: var(--font-family);
   font-weight: 600;
   font-size: 24px;
-  line-height: 1.33333; /* Як у колеги */
+  line-height: 1.33333;
   color: var(--inputs);
   margin-bottom: 40px;
 }
@@ -43,8 +44,8 @@
   justify-content: center;
 
   border-radius: 200px;
-  width: 173px; /* Точна ширина кнопки колеги */
-  height: 56px; /* Точна висота кнопки колеги */
+  width: 173px;
+  height: 56px;
 
   font-family: var(--font-family);
   font-weight: 500;
@@ -52,9 +53,7 @@
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: var(--white);
-
-  /* Плавний транзішн як у колеги */
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s ease;
 }
 
 .hero__button:hover,
