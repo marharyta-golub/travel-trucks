@@ -205,9 +205,9 @@
 
 .reviewsSectionTitle {
   font-family: var(--font-family);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 120%;
+  line-height: 133%;
   color: var(--main);
   margin: 0 0 24px 0;
 }

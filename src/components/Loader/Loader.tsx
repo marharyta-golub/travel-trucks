@@ -5,7 +5,7 @@ export default function Loader() {
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <div className={styles.spinner}></div>
-        <h2 className={styles.title}>Loading tracks...</h2>
+        <h2 className={styles.title}>Loading trucks...</h2>
         <p className={styles.subtitle}>
           Please wait while we fetch the best travel trucks for you
         </p>

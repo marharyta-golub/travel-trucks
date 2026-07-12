@@ -1,6 +1,6 @@
 .header {
   width: 100%;
-  background-color: var(--white);
+  background-color: var(--inputs);
   border-bottom: 1px solid var(--badges);
   position: fixed;
   top: 0;
